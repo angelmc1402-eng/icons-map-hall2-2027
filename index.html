@@ -53,6 +53,8 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:v
     z-index:30;
 }
 .mesa.sold{cursor:default}
+.mesa.stand{border-width:2px}
+.t-new.t-ask{font-size:15px;letter-spacing:-.01em}
 /* en la vista completa manda la lupa, no las fichas */
 body.lvl-0 .mesa{pointer-events:none}
 body.no-loupe .mesa{pointer-events:auto}
@@ -224,7 +226,7 @@ body.lvl-0:not(.no-loupe) .sponsor-zone{pointer-events:none}
 <div class="tip" id="tip-mesa"></div>
 <div class="tip" id="tip-seller"></div>
 
-<script src="config.js?v=20261009"></script>
+<script src="config.js?v=20261209"></script>
 <script>
 window.addEventListener('dragstart', e => e.preventDefault());
 const C = window.ICONS_CONFIG;
@@ -434,6 +436,7 @@ function clearPairs(){
 }
 
 function showMesaTip(m){
+    if (m.dataset.type === 'stand') return standTip(m);
     const info  = m.dataset.info || '';
     const type  = m.dataset.type || 'collector';
     const p     = C.parseId(info);
@@ -488,6 +491,18 @@ function showMesaTip(m){
     place(tipMesa, m.getBoundingClientRect());
 }
 
+/* STANDS vendibles: misma capa, hover y hoja que las mesas, ficha propia */
+function standTip(m){
+    const sold = m.classList.contains('sold');
+    const hex = sold ? C.soldColor : m._hex;
+    tipMesa.style.setProperty('--accent', hex);
+    tipMesa.style.setProperty('--accent-soft', C.rgba(hex, .13));
+    tipMesa.style.setProperty('--accent-ink', C.shade(hex, .42));
+    tipMesa.innerHTML = C.standTipHtml(m);
+    document.querySelectorAll('.mesa.active').forEach(x => x.classList.remove('active'));
+    if (isTouch) m.classList.add('active');
+    place(tipMesa, m.getBoundingClientRect());
+}
 /* MESAS */
 function paint(m){
     const sold = m.classList.contains('sold');
@@ -511,6 +526,15 @@ async function cargarMesas(){
         if (!isTouch){
             m.addEventListener('pointerenter', () => { if (!dragging){ markPair(m,true); showMesaTip(m); } });
             m.addEventListener('pointerleave', () => { markPair(m,false); tipMesa.classList.remove('show'); });
+        }
+    });
+    if (C.buildSaleStands) C.buildSaleStands(capaMesas).forEach(m => {
+        dict.set(m.dataset.info, m);
+        m._hex = C.colorFor('stand', 'base', '');
+        paint(m);
+        if (!isTouch){
+            m.addEventListener('pointerenter', () => { if (!dragging) standTip(m); });
+            m.addEventListener('pointerleave', () => tipMesa.classList.remove('show'));
         }
     });
 }
@@ -668,9 +692,10 @@ async function sincronizar(){
             if (i === 0 || !row.trim()) return;
             const col = splitCSV(row);
             if (col.length < 3) return;
-            const m = dict.get(col[2] || '');
+            const key = C.fromSheet ? C.fromSheet(col[2]) : col[2];
+            const m = key ? dict.get(key) : null;
             if (!m) return;
-            seen.add(col[2]);
+            seen.add(key);
             const estado = (col[1] || '').toUpperCase();
             m.classList.toggle('sold', estado.includes('VENDIDA') || estado.includes('SOLD'));
             if (col[3]) m.dataset.seller = col[3];

@@ -54,6 +54,8 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:v
     z-index:30;
 }
 .mesa.sold{cursor:default}
+.mesa.stand{border-width:2px}
+.t-new.t-ask{font-size:15px;letter-spacing:-.01em}
 /* en la vista completa manda la lupa, no las fichas */
 body.zoom-1 .mesa{pointer-events:none}
 /* ...y tampoco los sellers: en la vista general la lupa pasa por encima sin cortarse */
@@ -266,7 +268,7 @@ body.zoom-1 .sponsor-zone{pointer-events:none}
 <div class="tip" id="tip-mesa"></div>
 <div class="tip" id="tip-seller"></div>
 
-<script src="config.js?v=20261009"></script>
+<script src="config.js?v=20261209"></script>
 <script>
 window.addEventListener('dragstart', e => e.preventDefault());
 const C = window.ICONS_CONFIG;
@@ -474,6 +476,7 @@ function clearPairs(){
 }
 
 function mesaTip(m){
+    if (m.dataset.type === 'stand') return standTip(m);
     const info  = m.dataset.info || '';
     const type  = m.dataset.type || 'collector';
     const p     = C.parseId(info);
@@ -524,6 +527,18 @@ function mesaTip(m){
     place(tipMesa, m.getBoundingClientRect());
 }
 
+/* STANDS vendibles: misma capa, hover y hoja que las mesas, ficha propia */
+function standTip(m){
+    const sold = m.classList.contains('sold');
+    const hex = sold ? C.soldColor : m._hex;
+    tipMesa.style.setProperty('--accent', hex);
+    tipMesa.style.setProperty('--accent-soft', C.rgba(hex, .13));
+    tipMesa.style.setProperty('--accent-ink', C.shade(hex, .42));
+    tipMesa.innerHTML = C.standTipHtml(m);
+    document.querySelectorAll('.mesa.active').forEach(x => x.classList.remove('active'));
+    if (isTouch) m.classList.add('active');
+    place(tipMesa, m.getBoundingClientRect());
+}
 async function cargarMesas(){
     const resp = await fetch('mesas.html?v=' + Date.now(), { cache:'no-store' });
     capaMesas.innerHTML = await resp.text();
@@ -540,6 +555,13 @@ async function cargarMesas(){
         paint(m);
         m.addEventListener('pointerenter', () => { if (!dragging){ markPair(m,true); mesaTip(m); } });
         m.addEventListener('pointerleave', () => { markPair(m,false); tipMesa.classList.remove('show'); });
+    });
+    if (C.buildSaleStands) C.buildSaleStands(capaMesas).forEach(m => {
+        dict.set(m.dataset.info, m);
+        m._hex = C.colorFor('stand', 'base', '');
+        paint(m);
+        m.addEventListener('pointerenter', () => { if (!dragging) standTip(m); });
+        m.addEventListener('pointerleave', () => tipMesa.classList.remove('show'));
     });
 }
 function paint(m){
@@ -702,7 +724,7 @@ async function sincronizar(){
             const col = splitCSV(row);
             if (col.length < 3) return;
             const estado = (col[1]||'').toUpperCase();
-            const id = col[2]||'';
+            const id = (C.fromSheet ? C.fromSheet(col[2]) : col[2]) || '';
             const m = dict.get(id);
             if (!m) return;
             seen.add(id);

@@ -230,3 +230,13 @@ del PNG, con su radio de esquina. Se sacaron con `detect-stands.py`; si cambia e
   naranja hasta que se revisa («✓ Dar por buena»). El informe separa: colocados, mesa reclamada por otro pedido,
   hueco ya ocupado, sin mesa (clic → clic en el hueco), collector y los que no quieren salir.
 - Los vendedores de la propuesta no se exportan hasta descargar `seller.html`, como el resto.
+
+## Stands a la venta (04/12/2026)
+
+- En `config.js` → `stands.list`, los stands que empiezan por `ST-` son los vendibles: salen en el mapa como una mesa más (hover, ficha, vendido en rojo) y en la leyenda de `filters.html` como «Stand».
+- Precio en `types.stand.price`. Con `null` la ficha dice «Price on request».
+- Medida y nota de la ficha: `stands.sale.size` y `stands.sale.note`.
+- **Hoja de cálculo:** la hoja es la misma para los dos pabellones, así que en la columna C el stand va con el pabellón delante: `H2-ST-1`, `H2-ST-2`… (en el mapa se ve `ST-1`). Un `ST-1` sin prefijo se ignora.
+- El resto de huecos verdes (`S01`…) siguen siendo de sponsors y no se venden.
+- Plano nuevo (04/12/2026): 8000 × 5591, misma proporción que el anterior, así que `mesas.html` y `seller-slots.js` no cambian (van en %). `stands.list` ya está en px del plano nuevo.
+- The Great Collector: isla de 19 mesas que NO se venden (no están en `mesas.html`); solo su logo en `seller.html`. Si se añaden subvendedores, van como sellers libres dentro de la isla.

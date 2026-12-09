@@ -33,6 +33,13 @@ window.ICONS_CONFIG = {
             label: 'Commercial Table',
             price: 250,
             palette: { light: '#93c5fd', base: '#3b82f6', dark: '#1d4ed8' }
+        },
+        /* STANDS vendibles (ST-1, ST-2...). 1.188 € IVA incl. = 1.080 € neto (9 m² × 120 €/m²) + 10 % IVA. Confirmado por Carlos el 09/12/2026 */
+        stand: {
+            label: 'Stand',
+            price: 1188,
+            noTable: true,
+            palette: { light: '#5eead4', base: '#14b8a6', dark: '#0f766e' }
         }
     },
 
@@ -87,30 +94,44 @@ window.ICONS_CONFIG = {
        público para el redondeo del logo. Si cambia el PNG, se regeneran con el script de detección.
        r = radio de esquina en px del plano. */
     stands: {
-        imageW: 7686, imageH: 5372,
+        imageW: 8000, imageH: 5591,
         freeRadius: 14,
+        /* VENTA DE STANDS · los que empiezan por «prefix» se pintan clicables en el mapa.
+           En la hoja (columna C) van con el pabellón delante: H2-ST-1, H2-ST-2...
+           porque la hoja es la misma para los dos pabellones. size/note salen en la ficha. */
+        sale: { prefix: 'ST-', sheetPrefix: 'H2-', size: '3 × 3 m', note: '' },
         list: [
-            { id:'S01', group:'TCG Stands', x:3011, y:565, w:233, h:381, r:27 },
-            { id:'S02', group:'TCG Stands', x:3452, y:565, w:232, h:381, r:27 },
-            { id:'S03', group:'TCG Stands', x:3849, y:566, w:233, h:380, r:27 },
-            { id:'S04', group:'TCG Stands', x:2967, y:1346, w:321, h:618, r:27 },
-            { id:'S05', group:'TCG Stands', x:3452, y:1348, w:232, h:618, r:27 },
-            { id:'S06', group:'TCG Stands', x:3849, y:1347, w:233, h:618, r:27 },
-            { id:'S07', group:'Sports Card Stands', x:4422, y:1424, w:321, h:618, r:27 },
-            { id:'S08', group:'TCG Stands', x:2967, y:2209, w:321, h:795, r:27 },
-            { id:'S09', group:'TCG Stands', x:3452, y:2209, w:232, h:795, r:27 },
-            { id:'S10', group:'TCG Stands', x:3849, y:2208, w:233, h:795, r:27 },
-            { id:'S11', group:'Sports Card Stands', x:4422, y:2318, w:321, h:795, r:27 },
-            { id:'S12', group:'TCG Stands', x:3011, y:3215, w:381, h:233, r:27 },
-            { id:'S13', group:'TCG Stands', x:3658, y:3215, w:381, h:233, r:27 },
-            { id:'S14', group:'Sports Card Stands', x:4392, y:3274, w:381, h:232, r:27 },
-            { id:'S15', group:'Stands TCG', x:879, y:3504, w:354, h:337, r:27 },
-            { id:'S16', group:'Stands TCG', x:1246, y:3504, w:354, h:337, r:27 },
-            { id:'S17', group:'Stands TCG', x:1614, y:3504, w:354, h:337, r:27 },
-            { id:'S18', group:'Stands TCG', x:2268, y:3504, w:354, h:337, r:27 },
-            { id:'S19', group:'TCG Stands', x:3011, y:3623, w:381, h:233, r:27 },
-            { id:'S20', group:'TCG Stands', x:3658, y:3623, w:381, h:233, r:27 },
-            { id:'S21', group:'Sports Card Stands', x:4392, y:3682, w:381, h:232, r:27 }
+            { id:'S01', group:'TCG Stands', x:3134, y:588, w:242, h:396, r:28 },
+            { id:'S02', group:'TCG Stands', x:3593, y:588, w:241, h:396, r:28 },
+            { id:'S03', group:'TCG Stands', x:4007, y:589, w:241, h:396, r:28 },
+            { id:'S04', group:'TCG Stands', x:3088, y:1402, w:334, h:642, r:28 },
+            { id:'S06', group:'TCG Stands', x:4007, y:1402, w:241, h:643, r:28 },
+            { id:'S05', group:'TCG Stands', x:3593, y:1403, w:241, h:643, r:28 },
+            { id:'S07', group:'Sports Card Stands', x:4603, y:1483, w:334, h:643, r:28 },
+            { id:'S10', group:'TCG Stands', x:4007, y:2298, w:241, h:827, r:28 },
+            { id:'S08', group:'TCG Stands', x:3088, y:2299, w:334, h:827, r:28 },
+            { id:'S09', group:'TCG Stands', x:3593, y:2299, w:241, h:827, r:28 },
+            { id:'S11', group:'Sports Card Stands', x:4603, y:2414, w:334, h:826, r:28 },
+            { id:'S12', group:'TCG Stands', x:3135, y:3347, w:396, h:241, r:28 },
+            { id:'S13', group:'TCG Stands', x:3808, y:3347, w:396, h:241, r:28 },
+            { id:'S14', group:'Sports Card Stands', x:4572, y:3408, w:396, h:241, r:28 },
+            { id:'S15', group:'Stands TCG', x:793, y:3578, w:368, h:349, r:28 },
+            { id:'S16', group:'Stands TCG', x:1246, y:3578, w:368, h:350, r:28 },
+            { id:'S17', group:'Stands TCG', x:1699, y:3578, w:369, h:350, r:28 },
+            { id:'S19', group:'TCG Stands', x:3135, y:3772, w:396, h:241, r:28 },
+            { id:'S20', group:'TCG Stands', x:3808, y:3772, w:396, h:241, r:28 },
+            { id:'S21', group:'Sports Card Stands', x:4572, y:3832, w:396, h:242, r:28 },
+            { id:'ST-1', group:'Stands', x:2455, y:4423, w:158, h:151, r:18 },
+            { id:'ST-2', group:'Stands', x:2454, y:4579, w:158, h:151, r:18 },
+            { id:'ST-3', group:'Stands', x:2455, y:4736, w:158, h:151, r:18 },
+            { id:'ST-4', group:'Stands', x:2455, y:4891, w:158, h:151, r:18 },
+            { id:'ST-5', group:'Stands', x:2454, y:5048, w:158, h:151, r:18 },
+            { id:'ST-6', group:'Stands', x:2736, y:4423, w:158, h:151, r:18 },
+            { id:'ST-7', group:'Stands', x:2736, y:4580, w:158, h:151, r:18 },
+            { id:'ST-8', group:'Stands', x:2736, y:4736, w:158, h:151, r:18 },
+            { id:'ST-9', group:'Stands', x:2736, y:4892, w:158, h:151, r:18 },
+            { id:'ST-10', group:'Stands', x:2736, y:5048, w:158, h:151, r:18 },
+            { id:'ST-11', group:'Stands', x:2735, y:5204, w:158, h:151, r:18 }
         ]
     },
 
@@ -267,7 +288,66 @@ window.ICONS_CONFIG = {
     };
 
     /* "DIECAST-A-1" -> { cat, catLabel, zone, num } */
+    /* ---- STANDS VENDIBLES ---------------------------------------- */
+    C.isSaleStand = function (s) {
+        const p = (C.stands && C.stands.sale && C.stands.sale.prefix) || 'ST-';
+        return !!s && String(s.id || s).indexOf(p) === 0;
+    };
+    /* id de la hoja -> id del mapa. «H2-ST-3» -> «ST-3» solo en el Pabellón 2;
+       las filas de stands del otro pabellón (o sin prefijo) se ignoran. Las mesas pasan tal cual. */
+    C.fromSheet = function (id) {
+        id = String(id || '').trim();
+        const sale = (C.stands && C.stands.sale) || {};
+        if (/^H\d+-ST-/i.test(id)) {
+            const pre = (sale.sheetPrefix || '').toUpperCase();
+            return id.toUpperCase().indexOf(pre) === 0 ? id.slice(pre.length).toUpperCase() : null;
+        }
+        if (/^ST-/i.test(id)) return null;
+        return id;
+    };
+    C.standTipHtml = function (m) {
+        const sold = m.classList.contains('sold');
+        const sale = (C.stands && C.stands.sale) || {};
+        const p = C.priceFor('stand', 1);
+        const seller = m.dataset.seller || '';
+        const hallN = (String(C.hallName).match(/\d+/) || [''])[0];
+        return `
+        <div class="t-head">
+            <div class="t-id">${m.dataset.info}</div>
+            <span class="t-pill">${sold ? C.soldLabel : C.types.stand.label}</span>
+        </div>
+        <div class="t-meta">
+            <div class="t-cell"><span class="t-k">Hall</span><span class="t-v">${hallN}</span></div>
+            <div class="t-cell"><span class="t-k">Zone</span><span class="t-v">Stands</span></div>
+            <div class="t-cell"><span class="t-k">Size</span><span class="t-v">${sale.size || '—'}</span></div>
+        </div>
+        ${sale.note ? `<div class="t-corner">${sale.note}</div>` : ''}
+        ${seller ? `<div class="t-seller">Exhibitor · <b>${seller}</b></div>` : ''}
+        <div class="t-foot">
+            ${sold ? `<span class="t-sold">${C.soldLabel}</span>`
+                   : `<span class="t-new${p.none ? ' t-ask' : ''}">${p.base}</span>`}
+        </div>`;
+    };
+    /* crea los stands vendibles en la capa de mesas; devuelve los elementos */
+    C.buildSaleStands = function (layer) {
+        return ((C.stands && C.stands.list) || []).filter(C.isSaleStand).map(function (s) {
+            const b = C.standBox(s);
+            const m = document.createElement('div');
+            m.className = 'mesa stand';
+            m.dataset.info = s.id;
+            m.dataset.type = 'stand';
+            m.style.left = b.l.toFixed(4) + '%'; m.style.top = b.t.toFixed(4) + '%';
+            m.style.width = b.w.toFixed(4) + '%'; m.style.height = b.h.toFixed(4) + '%';
+            m.style.borderRadius = C.radiusCss(b.w, b.h, s.r || 17);
+            layer.appendChild(m);
+            return m;
+        });
+    };
+
     C.parseId = function (id) {
+        if (/^ST-\d+$/i.test(String(id || ''))) {
+            return { cat: 'ST', catLabel: 'Stands', zone: 'ST-', num: String(id).split('-')[1] };
+        }
         const parts = String(id || '').split('-');
         const catKey = (parts[0] || '').toUpperCase();
         const found = C.categories.find(c => c.key === catKey);
@@ -291,6 +371,7 @@ window.ICONS_CONFIG = {
        units = nº de mesas (las esquinas van de dos en dos) */
     C.priceFor = function (type, units) {
         const t = C.types[type] || C.types.collector;
+        if (t.price == null) return { base: 'Price on request', early: null, none: true };
         const n = units > 0 ? units : 1;
         const total = t.price * n;
         const base = C.euro(total);

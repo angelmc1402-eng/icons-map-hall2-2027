@@ -421,7 +421,7 @@ details summary{font-size:11px;font-weight:900;cursor:pointer;color:var(--ink-2)
 
 <textarea id="clip"></textarea>
 
-<script src="config.js?v=20261009"></script>
+<script src="config.js?v=20261209"></script>
 <script>
 window.addEventListener('dragstart', e => e.preventDefault());
 const C = window.ICONS_CONFIG;
@@ -455,7 +455,7 @@ function fillSelects(){
     C.categories.forEach(c => cat.appendChild(new Option(c.label + ' (' + c.key + ')', c.key)));
     ['c-type','p-type'].forEach(id => {
         const s = document.getElementById(id);
-        Object.keys(C.types).forEach(k => s.appendChild(new Option(C.types[k].label, k)));
+        Object.keys(C.types).filter(k => !C.types[k].noTable).forEach(k => s.appendChild(new Option(C.types[k].label, k)));
     });
     const tone = document.getElementById('p-tone');
     C.tones.forEach(t => tone.appendChild(new Option(t.label, t.key)));
